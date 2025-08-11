@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Consultation Personnalisée</title>
+
+  <style>
+    :root {
+      --color-strong: #CA3C66;
+      --color-medium: #DB6A8F;
+      --color-light: #E8AABE;
+      --color-bg: #A7E0E0;
+      --color-accent: #4AA3A2;
+      --color-text-dark: #333;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text-dark);
+    }
+
+    header {
+      background-color: var(--color-strong);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    nav a {
+      color: var(--color-light);
+      text-decoration: none;
+      margin-right: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--color-accent);
+    }
+
+    main {
+      padding: 60px 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: var(--color-strong);
+      font-size: 42px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    p {
+      font-size: 18px;
+      color: var(--color-medium);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      background-color: var(--color-light);
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--color-strong);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 20px;
+      border: 2px solid var(--color-medium);
+      border-radius: 8px;
+      font-size: 16px;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--color-accent);
+      outline: none;
+    }
+
+    button {
+      background-color: var(--color-strong);
+      color: var(--color-light);
+      border: none;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: block;
+      margin: 0 auto;
+    }
+
+    button:hover {
+      background-color: var(--color-accent);
+    }
+
+    .success-message,
+    .error-message {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .success-message {
+      color: green;
+    }
+
+    .error-message {
+      color: red;
+    }
+
+    small {
+      color: var(--color-strong);
+      font-style: italic;
+      display: block;
+      margin-top: -15px;
+      margin-bottom: 20px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <nav>
+
+      <a href="index.html">Accueil</a>
+
+      <a href="consultation.html">Consultation Personnalisée</a>
+
+      <a href="registration.html">Registration</a>
+
+      <a href="order.html">Order</a>
+
+      <a href="blog.html">Blog</a>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <h1>Consultation Personnalisée</h1>
+
+    <p>Remplissez le formulaire ci-dessous pour prendre rendez-vous avec notre expert.</p>
+
+    <form id="consultation-form">
+
+      <label for="name">Nom complet</label>
+
+      <input type="text" id="name" name="user_name" placeholder="Votre nom complet" required />
+
+      <label for="email">Adresse email</label>
+
+      <input type="email" id="email" name="user_email" placeholder="Votre email" required />
+
+      <label for="phone">Numéro de téléphone</label>
+
+      <input type="tel" id="phone" name="user_phone" placeholder="Votre numéro" />
+
+      <label for="preferred-date">Date préférée</label>
+
+      <input type="date" id="preferred-date" name="preferred_date" />
+
+      <label for="message">Message / détails</label>
+
+      <textarea id="message" name="message" rows="5" placeholder="Expliquez vos besoins"></textarea>
+
+      <small>
+
+        Merci de mettre votre adresse email ou numéro de téléphone après chaque message
+
+      </small>
+
+      <button type="submit">Envoyer la demande</button>
+
+    </form>
+
+    <div class="success-message" id="success-message" style="display:none;">
+
+      Merci ! Votre demande a été envoyée.
+
+    </div>
+
+    <div class="error-message" id="error-message" style="display:none;">
+
+      Oups... Une erreur est survenue. Merci de réessayer.
+
+    </div>
+
+  </main>
+
+  <!-- EmailJS SDK -->
+
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+  <script>
+    (function() {
+      emailjs.init("oIWatpRKWQejc3lQS");
+    })();
+    const form = document.getElementById('consultation-form');
+    const successMsg = document.getElementById('success-message');
+    const errorMsg = document.getElementById('error-message');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      emailjs.sendForm('service_ljz8ahr', 'template_accg6m9', this)
+        .then(() => {
+          successMsg.style.display = 'block';
+          errorMsg.style.display = 'none';
+          form.reset();
+        }, () => {
+          errorMsg.style.display = 'block';
+          successMsg.style.display = 'none';
+        });
+    });
+  </script>
+
+</body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
